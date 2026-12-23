@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- App rules (reverse-dated tasks, defect -> task, quote comparison, share snapshot) live as pure functions in `src/lib/moving.ts` with tests in `src/test/moving.test.ts`; screens only render them. Why: one place to change a rule and test it.
+- User data is kept on the device through `src/lib/move-store.tsx` (localStorage, loaded after mount); there is no backend. Why: the app works without sign-up.
+- The share link carries a read-only snapshot encoded in the `/view?d=` URL, never photos. Why: sharing must work without a server.
+- Screen-level view state (call category, tab) lives in URL search params, not component state.
